@@ -8,13 +8,13 @@ repository = "https://github.com/Wilfred/bfc"
 description = "An industrial-grade brainfuck compiler"
 readme = "README.md"
 license = "GPL-2.0"
-rust-version = "1.64.0"
+rust-version = "1.70.0"
 
 [dependencies]
 llvm-sys = "140.0"
 itertools = "0.10.5"
-tempfile = "3.1"
-clap = { version = "4.3.4", features = ["cargo", "string", "wrap_help"] }
+tempfile = "3.7.1"
+clap = { version = "4.4.4", features = ["cargo", "string", "wrap_help"] }
 ariadne = "0.3.0"
 
 [dev-dependencies]

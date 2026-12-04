@@ -6,7 +6,7 @@ jobs:
   coverage:
     runs-on: ubuntu-22.04
     steps:
-      - uses: dtolnay/rust-toolchain@1.64.0
+      - uses: dtolnay/rust-toolchain@1.70.0
 
       - uses: actions/checkout@v3
 
