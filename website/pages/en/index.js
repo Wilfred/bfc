@@ -34,13 +34,6 @@ class HomeSplash extends React.Component {
       </div>
     );
 
-    const ProjectTitle = (props) => (
-      <h2 className="projectTitle">
-        {props.title}
-        <small>{props.tagline}</small>
-      </h2>
-    );
-
     const PromoSection = (props) => (
       <div className="section promoSection">
         <div className="promoRow">
@@ -61,7 +54,8 @@ class HomeSplash extends React.Component {
       <SplashContainer>
         <Logo img_src={`${baseUrl}img/logo.png`} />
         <div className="inner">
-          <ProjectTitle tagline={siteConfig.tagline} title={siteConfig.title} />
+          <h1 className="projectTitle">{siteConfig.title}</h1>
+          <p className="projectTagline">{siteConfig.tagline}</p>
           <PromoSection>
             <Button href={docUrl("getting-started")}>Get Started</Button>
             <Button href="https://github.com/Wilfred/bfc">
@@ -121,13 +115,13 @@ class Index extends React.Component {
     );
 
     return (
-      <div>
+      <main>
         <HomeSplash siteConfig={siteConfig} language={language} />
-        <div className="mainContainer">
+        <div className="homeFeatures">
           <Optimising />
           <Overengineered />
         </div>
-      </div>
+      </main>
     );
   }
 }

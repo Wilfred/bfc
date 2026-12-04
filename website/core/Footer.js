@@ -19,16 +19,16 @@ class Footer extends React.Component {
     return (
       <footer className="nav-footer" id="footer">
         <section className="sitemap">
-          <a href={this.props.config.baseUrl} className="nav-home">
-            {this.props.config.footerIcon && (
+          {this.props.config.footerIcon && (
+            <a href={this.props.config.baseUrl} className="nav-home">
               <img
                 src={this.props.config.baseUrl + this.props.config.footerIcon}
                 alt={this.props.config.title}
                 width="66"
                 height="58"
               />
-            )}
-          </a>
+            </a>
+          )}
           <div>
             <h5>User Docs</h5>
             <a href={this.docUrl("getting-started")}>Getting Started</a>
@@ -36,7 +36,7 @@ class Footer extends React.Component {
             <a href={this.docUrl("changelog")}>Changelog</a>
           </div>
           <div>
-        <h5>PL Geekery</h5>
+            <h5>PL Geekery</h5>
             <a href={this.docUrl("compliance")}>BF Compliance</a>
             <a href={this.docUrl("optimisations")}>Optimisations</a>
             <a href={this.docUrl("testing")}>Testing</a>
