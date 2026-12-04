@@ -5,27 +5,273 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-/* your custom css */
-
-.mainContainer {
-  padding-bottom: 0;
+:root {
+  --page-gutter: clamp(1rem, 4vw, 2.25rem);
+  --section-space: clamp(2.25rem, 5vw, 4.5rem);
 }
 
-.imageAlignSide .blockImage {
-  padding: 80px;
+body {
+  font-family: system-ui, sans-serif;
 }
 
-@media only screen and (min-device-width: 360px) and (max-device-width: 736px) {
+.wrapper,
+.separateOnPageNav .headerWrapper.wrapper,
+.separateOnPageNav .docMainWrapper.wrapper {
+  max-width: 75rem;
+  padding-inline: var(--page-gutter);
 }
 
-@media only screen and (min-width: 1024px) {
+.navigationSlider .slidingNav ul li a {
+  font-weight: 500;
 }
 
-@media only screen and (max-width: 1023px) {
+@media (max-width: 1023px) {
+  .navigationSlider .slidingNav ul li a {
+    font-size: clamp(0.8125rem, 2.3vw, 0.9375rem);
+    padding-inline: clamp(0.25rem, 1.6vw, 0.875rem);
+  }
 }
 
-@media only screen and (min-width: 1400px) {
+/* Homepage */
+.homeContainer .homeWrapper {
+  align-items: center;
+  display: grid;
+  gap: clamp(1rem, 4vw, 3.5rem);
+  grid-template-areas: "logo" "intro";
+  justify-items: center;
+  max-width: 64rem;
+  padding: var(--section-space) var(--page-gutter);
 }
 
-@media only screen and (min-width: 1500px) {
+.homeContainer .homeWrapper .projectLogo {
+  display: block;
+  grid-area: logo;
+  padding: 0;
+  position: static;
+}
+
+.homeContainer .homeWrapper .projectLogo img {
+  display: block;
+  height: auto;
+  width: clamp(3.75rem, 13vw, 8.5rem);
+}
+
+.homeWrapper .inner {
+  grid-area: intro;
+  min-width: 0;
+}
+
+.homeWrapper .projectTitle {
+  font-size: clamp(3.25rem, 7vw, 5.5rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  margin: 0;
+}
+
+.projectTagline {
+  font-size: clamp(1.125rem, 2.5vw, 1.625rem);
+  line-height: 1.4;
+  margin: 0.625rem 0 1.5rem;
+  text-wrap: balance;
+}
+
+.homeWrapper .promoSection .promoRow,
+.homeWrapper .promoSection .promoRow .pluginWrapper {
+  padding: 0;
+}
+
+.homeWrapper .promoSection .pluginRowBlock {
+  gap: 0.625rem;
+  margin: 0;
+}
+
+.homeWrapper .button {
+  align-items: center;
+  display: inline-flex;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.875rem;
+  text-transform: none;
+}
+
+.homeWrapper .buttonWrapper:first-child .button {
+  background-color: $primaryColor;
+  color: #fff;
+}
+
+.homeWrapper .buttonWrapper:first-child .button:hover {
+  background-color: #5c1313;
+}
+
+.homeFeatures .container {
+  padding-block: var(--section-space);
+}
+
+.homeFeatures .wrapper {
+  max-width: 64rem;
+}
+
+.homeFeatures .imageAlignSide {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: clamp(1.125rem, 4vw, 3rem);
+}
+
+.homeFeatures .imageAlignSide .blockImage {
+  display: block;
+  flex: none;
+  margin: 0;
+  order: -1;
+  width: clamp(3.25rem, 11vw, 8rem);
+}
+
+.homeFeatures .blockImage img {
+  display: block;
+  width: 100%;
+}
+
+.homeFeatures .blockContent {
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.65;
+  max-width: 56ch;
+  min-width: 0;
+}
+
+.homeFeatures .blockContent h2 {
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+  text-wrap: balance;
+}
+
+.homeFeatures .container .imageAlignSide .blockContent p {
+  margin: 0 0 0.8em;
+  max-width: none;
+}
+
+.homeFeatures .container .imageAlignSide .blockContent p:last-child {
+  margin-bottom: 0;
+}
+
+.homeFeatures .darkBackground {
+  background-color: #353238;
+}
+
+.homeFeatures .darkBackground a {
+  color: #ffd9df;
+}
+
+@media (min-width: 736px) {
+  .homeContainer .homeWrapper {
+    grid-template-areas: "intro logo";
+    grid-template-columns: minmax(0, auto) auto;
+    justify-content: center;
+    text-align: left;
+  }
+
+  .homeWrapper .promoSection .pluginRowBlock {
+    justify-content: flex-start;
+  }
+
+  .homeFeatures .imageAlignSide {
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+
+  .homeFeatures .imageAlignSide .blockImage {
+    order: 0;
+  }
+}
+
+/* Documentation */
+.docMainWrapper .mainContainer.docsContainer {
+  padding-block: clamp(1.5rem, 4vw, 3rem) var(--section-space);
+}
+
+.docsContainer .wrapper {
+  padding-top: 0;
+}
+
+.docsContainer .post {
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.65;
+  margin-inline: auto;
+  max-width: 72ch;
+}
+
+.docsContainer .postHeaderTitle {
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.docsContainer article h2 {
+  font-size: clamp(1.375rem, 2.5vw, 1.75rem);
+  letter-spacing: -0.02em;
+}
+
+.docsContainer article pre {
+  background: #f5f4f3;
+  border-radius: 0.375rem;
+  overflow-x: auto;
+}
+
+.docsContainer article pre code {
+  background: transparent;
+  display: block;
+  font-size: 0.875rem;
+  min-width: 100%;
+  overflow: visible;
+  padding: 0.875rem 1rem;
+  width: max-content;
+}
+
+.homeFeatures .blockContent a,
+.docsContainer article a:not(.hash-link) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 1023px) {
+  .docsContainer .anchor {
+    top: -7.5rem;
+  }
+}
+
+/* Footer */
+.nav-footer {
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+}
+
+.nav-footer .sitemap {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 11rem));
+  margin: 0 auto 1.5rem;
+  max-width: 64rem;
+  padding-inline: var(--page-gutter);
+  width: 100%;
+}
+
+.nav-footer .sitemap > div {
+  margin: 0;
+}
+
+.nav-footer .sitemap .nav-home {
+  grid-column: 1 / -1;
+}
+
+.nav-footer .sitemap h5 {
+  font-size: 1rem;
+  margin-bottom: 0.375rem;
+}
+
+.nav-footer .copyright {
+  color: rgba(255, 255, 255, 0.65);
+  padding-inline: var(--page-gutter);
 }
